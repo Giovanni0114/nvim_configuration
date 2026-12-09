@@ -1,22 +1,9 @@
 vim.pack.add({ 'https://github.com/echasnovski/mini.nvim' })
 
--- https://github.com/echasnovski/mini.nvim
-require('mini.ai').setup { n_lines = 500 }
-require('mini.surround').setup()
+require('mini.ai').setup { n_lines = 250 }
 require('mini.align').setup()
-
-local statusline = require 'mini.statusline'
-statusline.setup()
-
-statusline.section_location = function()
-    local is_sidekick_nes_enabled = require('sidekick.nes').enabled
-
-    return (is_sidekick_nes_enabled and ' on ' or '') .. '%p%%'
-end
-
-local surrond = require("mini.surround")
-
-surrond.setup({
+require('mini.statusline').setup()
+require("mini.surround").setup({
     custom_surroundings = {
         ["l"] = { output = { left = '[](', right = ')' } },
         ["L"] = { output = { left = '[', right = ']()' } },

@@ -57,14 +57,11 @@ vim.keymap.set('n', '<leader>ta', builtin.find_files, { desc = '[T]elescope All 
 vim.keymap.set('n', '<leader>tf', builtin.git_files, { desc = '[T]elescope [F]iles (only git scope)' })
 vim.keymap.set('n', '<leader>tg', builtin.live_grep, { desc = '[T]elescope by [G]rep' })
 vim.keymap.set('n', '<leader>th', builtin.help_tags, { desc = '[T]elescope [H]elp' })
--- vim.keymap.set('n', '<leader>tj', builtin.jumplist, { desc = '[T]elescope [J]umplist)' })
 vim.keymap.set('n', '<leader>tk', builtin.keymaps, { desc = '[T]elescope [K]eymaps' })
 vim.keymap.set('n', '<leader>tm', builtin.marks, { desc = '[T]elescope [M]arks)' })
-vim.keymap.set('n', '<leader>tr', builtin.lsp_references, { desc = '[T]elescope [R]esume' })
 vim.keymap.set('n', '<leader>tt', builtin.builtin, { desc = '[T]elescope [S]elect Telescope' })
 vim.keymap.set('n', '<leader>ts', builtin.git_status, { desc = '[T]elescope [G]it Status' })
 vim.keymap.set('n', '<leader>tw', builtin.grep_string, { desc = '[T]elescope current [W]ord' })
--- vim.keymap.set('n', '<leader>tp', require('telescope').extensions.luasnip.luasnip, { desc = '[T]elescope Tem[P]lates' })
 
 
 vim.keymap.set('n', '<leader>t/', function()
@@ -73,8 +70,3 @@ vim.keymap.set('n', '<leader>t/', function()
         prompt_title = 'Live Grep in Open Files',
     }
 end, { desc = '[T]elescope [/] in Open Files' })
-
--- Shortcut for searching neovim configuration files
-vim.keymap.set('n', '<leader>nn', function()
-    builtin.find_files { cwd = vim.fn.stdpath('config') }
-end, { desc = '[N]eovim files' })
