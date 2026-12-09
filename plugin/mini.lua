@@ -9,10 +9,9 @@ local statusline = require 'mini.statusline'
 statusline.setup()
 
 statusline.section_location = function()
-    local is_copilot_enabled = require('copilot').setup_done
     local is_sidekick_nes_enabled = require('sidekick.nes').enabled
 
-    return ((is_copilot_enabled or is_sidekick_nes_enabled) and ' on ' or '') .. '%p%%'
+    return (is_sidekick_nes_enabled and ' on ' or '') .. '%p%%'
 end
 
 local surrond = require("mini.surround")
